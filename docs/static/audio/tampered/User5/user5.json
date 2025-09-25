@@ -1,0 +1,86 @@
+[
+  {
+    "fname": "speech_1_user5_delete.wav",
+    "fingerprint": "43A69895B496A2FAFCEF2F02054168A298DCCE8D2C5A98B5B30792A6E32BFE27",
+    "watermark": "8F5618550A3D5264CDD333C260B4984E490F287566B28A118B68FF14B5FE25DF",
+    "hamming_distance": 131,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_2_user5_silence.wav",
+    "fingerprint": "B641814B4B6A2FABCFF2F0215412CAA10DD8A85245E18B59A0F9EE6E739BC27",
+    "watermark": "1C420C85A4F7BAFA6CCF2F8A14413D6D90B00A8035CABB1BA2668BC3A734BB97",
+    "hamming_distance": 78,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_6_user5_substitute.wav",
+    "fingerprint": "1E761085B4B6AA7A6C8F2F2610C16CEA94B8898575DA193BA3069BE7A739BB87",
+    "watermark": "1E56511DE4E7BA6B608D60C544190D44DA85CF6744C4C377DFF5EDE2F72D1EC9",
+    "hamming_distance": 103,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_7_user5_substitute.wav",
+    "fingerprint": "1C501C85B4F6BA7A6C8F3F6A00C16E7C9433498575D8BB3BB366BBE3A361BB87",
+    "watermark": "1C72549FA5ACBD5653C6D86F00C16FDC923D6988FFB2D0A7296FBA6F413705C6",
+    "hamming_distance": 90,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_1_user5_silence.wav",
+    "fingerprint": "7560895B496AAFA6CCF2F2614516CEA90FA8E8574C89833A226AAE7A735BE97",
+    "watermark": "8F568895B6F7ABFACCDF3FC214513CEE90B808807DC89B1BA2668AC7E734AA97",
+    "hamming_distance": 39,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_3_user5_substitute.wav",
+    "fingerprint": "1E460C84B4F7AA7A6C9F3F0A14C12EEE94B908867DDABB1B83269BE3E7399E87",
+    "watermark": "16526CC39AFEF3226CF381EFD61563ED5F7B0E86688ADA6EE172FA6B744731F7",
+    "hamming_distance": 103,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_4_user5_substitute.wav",
+    "fingerprint": "16520485B4F7BA7A6C8F2F4A90516E6C94F3888775DA983B8226BBE3A731B297",
+    "watermark": "5672CDACDD8069727CFE63B05FADFF6FB66D9207ACDE9211A86CC7B4619E2B20",
+    "hamming_distance": 114,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "user5_tts.wav",
+    "fingerprint": "31C113268C9B7B3E498BB466A8F077587CA7C105F511EF2372EAF3F30FC1D5A7",
+    "watermark": "4F8467A16BA4EB826B044DA16B34EBA4EFE46DA4EBA42FA04BA069A4EFA465A0",
+    "hamming_distance": 128,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_2_user5_delete.wav",
+    "fingerprint": "9C420C84A4F3BAFA2CDF3FCA10C13DED94B1088275CABB1BA2668BC3A634BA97",
+    "watermark": "1C420DD1EC24923C3850587DB045DD71D0AC2280F5F241ED4935181CA16347DB",
+    "hamming_distance": 114,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_8_user5_splice.wav",
+    "fingerprint": "57160895B4F6EA7A6CCF2B2A14016E3A9438CB057D9A9B3BB3262AE7E3399397",
+    "watermark": "5E56ABCE735CAACA2864AF6E4109B59B3B7D78C649053482AFFA836EA1819284",
+    "hamming_distance": 113,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_5_user5_voiceconversion.wav",
+    "fingerprint": "8DD0281596D63AFE681F3BEA10D1BE7C94A3498075D8DC2BA266F9E3C2F4AB97",
+    "watermark": "CF8065A467A065A2658625866BA1CFA4E7A06BA56FE44B66EBE469A025A06F84",
+    "hamming_distance": 117,
+    "verdict": "Tampered"
+  },
+  {
+    "fname": "speech_5_user5_reorder.wav",
+    "fingerprint": "16420485B4F6BA7A6C8F2B2A80416E6C94B28A87F5DA183B8266AAE3A731BB97",
+    "watermark": "16420485B4F7BA7A6C8F2B42787449E4E22F5D7F155EDD758F35AAE3A731BB97",
+    "hamming_distance": 60,
+    "verdict": "Tampered"
+  }
+]

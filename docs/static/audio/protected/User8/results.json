@@ -1,0 +1,58 @@
+[
+  {
+    "fname": "speech_3_user8_watermarked.wav",
+    "fingerprint": "597C5BE4CC93E3BFCDDF342688F07F8E74EFC90E64102F027BABD7CB6F89D483",
+    "watermark": "59745FE4C493E3BFCCDFB4A608F07F8E74EFC90A6410AF027BABD7CB6F81D483",
+    "hamming_distance": 10,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_6_user8_watermarked.wav",
+    "fingerprint": "51740FC4C693FBBFC9DB94EA90F07F8C74A7C9826510AF027AABD7CB6F859483",
+    "watermark": "D1704FC5C69BFBBEC9DF94EA80F07F9C74A7C9826510EF027AABD7CB6A859C8B",
+    "hamming_distance": 14,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_4_user8_watermarked.wav",
+    "fingerprint": "797C5BA4CC9B63BFCDDB14A288F27B0C74EFC12A64112F037AA9D7EBEF859483",
+    "watermark": "797C5BA5CC9BE3BFCDDB34A288F27B0C74E7C12A6411AF03FAABD7EBEF8594A3",
+    "hamming_distance": 8,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_5_user8_watermarked.wav",
+    "fingerprint": "5C715FA4C49B72BFCDDB94A688A27F0C74E7C1226610AF035AA9D7CBEE84BC83",
+    "watermark": "5D715FA4C49BF2BFC9DB94AA88F07F0C74A7C1226610AF0372A9D7CB6EC49483",
+    "hamming_distance": 15,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_2_user8_watermarked.wav",
+    "fingerprint": "DC705FC4C61ABBBE06DF94AA1AE07F8F74874C8A6590AF4A22A997CB6EA0FCCB",
+    "watermark": "9C705FC4C61ABBFE46DF94AA0AA07F8F74874CAA6590EF4A22A997CB6EA0FCCB",
+    "hamming_distance": 7,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_1_user8_watermarked.wav",
+    "fingerprint": "5D704DC4C692ABFE4CDFB4A61AF07F8E74CF498264C0AF4263ABD7CB6EA9FC8F",
+    "watermark": "59704FC4C492E3FECCDF34A60AF07F8E74CFCD0A6490AF027BAFD7CB6FA9DC8B",
+    "hamming_distance": 21,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_7_user8_watermarked.wav",
+    "fingerprint": "516C0FE4C693EBBFCDDBB4EA90F07F8C74E7C98A6510AF027AABD7CB6F859C83",
+    "watermark": "516C0FE4C693FBBFCD9BB4EA90F07F8C74E7C9826D10AF02FAABD7CB6F859C83",
+    "hamming_distance": 5,
+    "verdict": "Authentic"
+  },
+  {
+    "fname": "speech_8_user8_watermarked.wav",
+    "fingerprint": "D8304FC5C493F3BEC8DB94AA08B27F8C74A7CD226510AF0273B9D1CB6AC5948B",
+    "watermark": "D8304FC7C493F3BEC8DB94AA08B27F0C74A7CD226510AF0273B9D1CB6AC5948B",
+    "hamming_distance": 2,
+    "verdict": "Authentic"
+  }
+]

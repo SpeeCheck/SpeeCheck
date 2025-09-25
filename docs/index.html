@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="SpeeCheck: Self-Contained SpeechIntegrity Verification via Embedded Acoustic Fingerprints">
+  <meta name="keywords" content="SpeeCheck, Audio Integrity Verification, Audio Fingerprinting, Audio Watermarking">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeeCheck: Self-Contained Speech Integrity Verification via Embedded Acoustic Fingerprints</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+
+          <h1 class="title is-2 publication-title">SpeeCheck: Self-Contained Speech Integrity Verification via Embedded Acoustic Fingerprints</h1>
+          
+          <h2 class="subtitle is-4">
+            Anonymous Authors
+          </h2>
+
+          <div class="column has-text-centered">
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://anonymous.4open.science/r/SpeeCheck-46B0"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="padding-top:0rem;">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+
+        <!-- Overview illustration -->
+        <figure class="image has-text-centered" style="margin-top:0.5rem; margin-bottom:1rem;">
+          <img src="./static/images/system_design.png" 
+              alt="Overview illustration" 
+              style="max-width:100%; height:auto;">
+          <figcaption class="has-text-centered is-italic has-text-grey is-size-6" 
+                      style="margin-top:0.25rem;">
+            SpeeCheck system overview
+          </figcaption>
+        </figure>
+
+
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Advances in audio editing have made public speeches increasingly vulnerable to
+            malicious tampering, raising concerns for social trust. Existing speech tamper-
+            ing detection methods remain insufficient: they often rely on external references
+            or fail to balance sensitivity to attacks with robustness against benign operations
+            like compression. To tackle these challenges, we propose SpeeCheck, the first
+            self-contained speech integrity verification framework. SpeeCheck can (i) effec-
+            tively detect tampering attacks, (ii) remain robust under benign operations, and
+            (iii) enable direct verification without external references. Our approach begins
+            with utilizing multiscale feature extraction to capture speech features across dif-
+            ferent temporal resolutions. Then, it employs contrastive learning to generate
+            fingerprints that can detect modifications at varying granularities. These fin-
+            gerprints are designed to be robust to benign operations, but exhibit significant
+            changes when malicious tampering occurs. To enable self-contained verifica-
+            tion, these fingerprints are embedded into the audio itself as a watermark. Fi-
+            nally, during verification, SpeeCheck retrieves the fingerprint from the audio and
+            checks it with the embedded watermark to assess integrity. Extensive experiments
+            demonstrate that SpeeCheck reliably detects tampering while maintaining robust-
+            ness against common benign operations. Real-world evaluations further confirm
+            its effectiveness in verifying speech integrity.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+<!--/ Example -->
+<!-- Instance1 -->
+<section class="section" id="demo">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Real-world dataset examples</h2>
+
+    <!-- Instance1 -->
+    <div class="columns is-variable is-6 is-centered">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio1)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User5/speech_1_user5_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "The board has decided they can not approve the new budget."
+              </p>
+
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    7468815B6F7ABFACCDF3FC214512CEE90F80A807DC8181FA2668AC6E734AA97
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    8F568895B6F7ABFACCDF3FC214513CEE90B808807DC89B1BA2668AC7E734AA97
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 12 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio1, Deletion)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User5/speech_1_user5_delete.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "The board has decided they can <span class="has-text-danger"><del>not</del></span> approve the new budget."
+              </p>
+
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    43A69895B496A2FAFCEF2F02054168A298DCCE8D2C5A98B5B30792A6E32BFE27
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    8F5618550A3D5264CDD333C260B4984E490F287566B28A118B68FF14B5FE25DF
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 131 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance2 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio2)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User1/speech_2_user1_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "Our analysis shows this investment is not a secure option."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    8C4208D4A6FFBBEAFF5F37CA1541AF6D14B10A8455C8BA1BA2668BC3E3F0AE57
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    8C4208D4A6DFBBEA7F1F37CA1541BF6D14B10A8455C8BE1BA2668BC3E3F0AA57
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 6 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio2, Silencing)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User1/speech_2_user1_silence.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "Our analysis shows this investment is <span class="has-text-danger"><del>not</del></span> a secure option."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    3A69A54329EAB3AFEFF6700256500A3309CCA8C2C7A90B5BD0F16E6C1397E26
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    8C4208D4A6DFBBEA7F1F37CA1541BF6D14B10A8455C8BE1BA2668BC3E3F0AA57
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 107 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance3 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio3)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User3/speech_3_user3_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "Based on the evidence, the suspect is innocent."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    77962C15BD47F61A6C94BB6AB01146329479EA27F91ACA16B5243277531FC6C5
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    77962C15BD47F61A6C94BB6AB01146329479EA27F91ACA16B5243277531FC2C5
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 1 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio3, Substitution)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User3/speech_3_user3_substitute.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "Based on the evidence, the suspect is 
+                <span class="has-text-danger">guilty</span>."
+              </p>                        
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    77B62C05BD57F2186CA4BF6AB01146329679EB27F91ACA16B52632FF531BC6C4
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    77963BC25DAAAC05007EEFC64D747BC6D17AA89AB864F91A99FB15958B505EC6
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 123 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Instance4 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio4)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User2/speech_4_user2_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "Based on the evidence, the suspect is guilty."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    55740D85C697EABE4CDF94EA10F07F9D74BFC9267510AF02B3AED3EB6E819487
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    D5704FC5C697FBBE48DF94EA10B07F9D74B349827510AF02B2AFD3CB6E859CCF
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 22 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio4, Substitution)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User2/speech_4_user2_substitute.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> 
+                "Based on the evidence, the suspect is 
+                <span class="has-text-danger">innocent</span>."
+              </p>
+              
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    63C49BD4BC9FA73AFCE7370265F062A23CDCCE0D2C569883BD2F96E7E52B5E36
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    D570639AFE962EEE2AE7BCAB49A440ED33AF498A30026BDC897033A56B893CAE
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 118 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance5 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio5)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User4/speech_5_user4_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "I never said she stole the company's data."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    15D41815BC9EAA7E6C8F3F6E00D16E389CBBCD857518D933B326B0E723619787
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    35D41815BC9EEA3E6C8F3B6E00D17E38BCB3CD857518D933B326B2E703E19687
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 11 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio5, Reordering)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User4/speech_5_user4_reorder.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "<span class="has-text-danger">She stole the company's data, I never said.</span>"
+              </p>                                
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    73C41224BCBEA23E6CAF3F66E8F16000BCF7CF05745218B3FB0276E7A72957A7
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    35D475F99C9AA792FCF52196C9E96BDE4B2C62EFEF9E3038018B61907D573884
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 128 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance6 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio6)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User6/speech_6_user6_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "We will begin the product launch immediately."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    14D06C04B4D7EA7E6895BD6690B17E9FD43B49877F588F2BF3EEF36326A1C7CD
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    11D02C04B4D7EABE6895B56E90B13E9FD43B49977F588F0BF7EEF36366C5C7CD
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 15 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio6, Substitution)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User6/speech_6_user6_substitute.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "We will <span class="has-text-danger">delay</span> the product launch immediately."
+              </p>                             
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    1C704C84DCD66AFE6CDFB46618B17F8EDC6FC90675D82F0BD3ACD9E32E29D585
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    11D02C043CC33AA423CCD566BBB9E3EEF5355FA177538C13B7F2503D2EC560EC
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 100 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance7 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio7)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User7/speech_7_user7_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "We will delay the product launch immediately."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    451409D5C493EBFECCDF34A611F07F8EF4EFCC8E7400CE42A3A699C767A19C93
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    411409D5C49363FFCCDF34A611F07F8EF4EFCC8E7400CE02ABA2D9C76FA19C93
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 9 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio7, Substitution)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User7/speech_7_user7_substitute.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "We will <span class="has-text-danger">begin</span> the product launch immediately."
+              </p>                             
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    638492D4BC9CA63AFCE72732656160A238DCCECD3C5298B1B827B6A6A52B7EA6
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    41142789859B737CCDA1A1D43F9F3E985B85627C6B522B8A116DDFE327E8F79F
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 121 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance8 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio8)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User8/speech_8_user8_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "I believe it's a good idea, but we need more time."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    D8304FC5C493F3BEC8DB94AA08B27F8C74A7CD226510AF0273B9D1CB6AC5948B
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    D8304FC7C493F3BEC8DB94AA08B27F0C74A7CD226510AF0273B9D1CB6AC5948B
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 2 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio8, Splicing)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User8/speech_8_user8_splice.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "<span class="has-text-danger">I never said</span> I believe it's a good idea, but we need more time."
+              </p>                       
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    614403D4EC93A2BFDCF7352601F0728234EFC40D64149882DBAFD6E7E7A19CB7
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    D8302AA82482778A4836CD2DBCA848EA5E007C44B8EAE04EAF82E5E14980B5A5
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 125 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance9 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio9)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User3/speech_5_user3_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "I never said she stole the company's data."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    37D43C85BC56F21A6CA5BF6AA09166129C7BE927FD1A8B33B32632F7030BC7C5
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    37D43C85BC57FA1A6C859B6AA09166109C3BE927FD10C923B3263273020BC7C5
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 15 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio9, Text-to-Speech)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User3/user3_tts.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "<span class="has-text-danger">This is authentic audio, not deepfake.</span>"
+              </p>                                  
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    37D43D95BC5EFA1A68959F6AA89166119C3BED247D108F03B32630E702C7C6C5
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    CFC4CBA54FA5CBA0AF866D846DE0E5A66DE46FA02B804FA46FA54BA449206FA0
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 135 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instance10 -->
+    <div class="columns is-variable is-6 is-centered" style="margin-top:2rem;">
+      <!-- Left: Original Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Original Audio (Audio10)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/protected/User10/speech_5_user10_watermarked.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "I never said she stole the company's data."
+              </p>
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    31C11326EC9BEB3F598B3476A8F8745874E7C58D76117D23FAE2F7F3A7E1F5A7
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    31C51336EC9BE73F59EB3476A9F870007CE7C58D66157C337AE2F7F3A5A975A7
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 21 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-success">LEGIT</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Tampered Audio -->
+      <div class="column">
+        <div class="card" style="min-width:500px; max-width:100%; word-break:break-all;">
+          <header class="card-header">
+            <p class="card-header-title">Tampered Audio (Audio10, Voice Conversion)</p>
+          </header>
+          <div class="card-content">
+            <div class="content has-text-centered">
+              <!-- Audio player -->
+              <audio controls>
+                <source src="./static/audio/tampered/User10/speech_5_user10_voiceconversion.wav" type="audio/wav">
+              </audio>
+
+              <!-- Text -->
+              <p style="white-space: normal; word-break: keep-all;">
+                <b>Transcript:</b> "I never said she stole the company's data."
+              </p>
+              <p>
+                <b>Note:</b> <span class="tag is-warning">Voice Timbre Changed</span>
+              </p>                                   
+              
+              <!-- Detection results -->
+              <div>
+                <button class="button is-small is-link is-light" 
+                        onclick="this.nextElementSibling.classList.toggle('is-hidden')">
+                  Show / Hide Fingerprint and Watermark Details
+                </button>
+                <div class="is-hidden is-size-7" style="margin-top:10px; word-break:break-all;">
+                  <p><b>Extracted Fingerprint (FP):</b> 
+                    31C111268CBA6A3E4983B576A0F0BD58DCA7C5857511CD2A73EAF1E307C1D5A7
+                  </p>
+                  <p><b>Extracted Watermark (WM):</b> 
+                    6F80678067845FB46BA0F961C9A4EBA441E46FA44FE42DA2FEA16FA0EBA46BC5
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                <b>Hamming Distance:</b> 126 <br>
+                <span class="has-text-grey">
+                  (Threshold: 42 → Verdict: <span class="tag is-danger">TAMPERED</span>)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    
+
+<!--/ Example -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This website template is adapted from an open-source project.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
