@@ -92,4 +92,4 @@ python Speech_testing.py \
     --sample_rate 16000
 ```
 
-👉 For a real-world evaluation demo, please refer to the [demo webpage](https://anonymous.4open.science/w/SpeeCheck-46B0/)
+👉 For a real-world evaluation demo, please refer to the [demo webpage](https://speecheck.github.io/SpeeCheck/)
